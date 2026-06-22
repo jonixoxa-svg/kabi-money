@@ -1,0 +1,24 @@
+# Render Blueprint for Kabi Money
+# https://render.com  ·  https://render.com/docs/blueprint-spec
+#
+# Deploy in 3 clicks once this repo is on GitHub/GitLab:
+#   1. Render Dashboard -> New + -> Blueprint
+#   2. Pick this repository (Render reads this file automatically)
+#   3. When prompted, paste your ANTHROPIC_API_KEY, then click "Apply"
+#
+# Your Anthropic key is entered in Render's dashboard and stored as a secret
+# env var — it is never committed to the repo.
+services:
+  - type: web
+    name: kabi-money
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # prompts you to enter it securely in the dashboard
+      - key: NODE_VERSION
+        value: "20.18.0"
